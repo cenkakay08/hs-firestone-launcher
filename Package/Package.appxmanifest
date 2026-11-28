@@ -7,7 +7,7 @@
 
   <Identity Name="CNEK.HS-FirestoneLauncher"
             Publisher="CN=19C57D91-DA72-41F0-B9A8-FC4858962954"
-            Version="1.0.0.0" />
+            Version="1.0.1.0" />
 
   <Properties>
     <DisplayName>HS-Firestone Launcher</DisplayName>
