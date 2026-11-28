@@ -68,8 +68,8 @@ namespace HsFirestoneLauncher
 
     internal sealed class TrayAppContext : ApplicationContext
     {
-        private const string RunKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Run";
-        private const string RunValueName = "HearthstoneOverwolfSync";
+        // MSIX paketli uygulama olduğu için registry tabanlı başlangıç kullanılamaz.
+        // StartupRegistration sınıfı Windows.StartupTask API'sini kullanır.
 
         private readonly IReadOnlyDictionary<string, LangStrings> _strings;
         private readonly IReadOnlyList<KeyValuePair<string, string>> _languages;
@@ -325,25 +325,12 @@ namespace HsFirestoneLauncher
 
         private static bool IsStartupEnabled()
         {
-            string executablePath = GetStartupExecutablePath();
-            using (var key = Registry.CurrentUser.OpenSubKey(RunKeyPath, false))
-                return key?.GetValue(RunValueName) is string value &&
-                    StartupRegistration.MatchesExecutable(value, executablePath);
+            return StartupRegistration.IsStartupEnabled();
         }
 
         private static void SetStartupEnabled(bool enabled)
         {
-            using (var key = Registry.CurrentUser.OpenSubKey(RunKeyPath, true))
-            {
-                if (key == null) return;
-                if (enabled) key.SetValue(RunValueName, StartupRegistration.BuildCommand(GetStartupExecutablePath()));
-                else key.DeleteValue(RunValueName, false);
-            }
-        }
-
-        private static string GetStartupExecutablePath()
-        {
-            return Environment.ProcessPath ?? Application.ExecutablePath;
+            StartupRegistration.SetStartupEnabled(enabled);
         }
 
         private void ShowTrayFlyout()

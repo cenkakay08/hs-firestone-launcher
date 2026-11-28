@@ -35,11 +35,15 @@
 
 ## 📥 Download & Install
 
-1. Go to [**Releases**](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest) and download `HsFirestoneLauncher.exe`
-2. Place it anywhere (e.g. `C:\Tools\`)
-3. Double-click to run — it goes straight to the system tray
+**Microsoft Store'dan önerilen yöntem:**
 
-> **Requirements:** Windows 10 / 11 · [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) · [Hearthstone](https://hearthstone.blizzard.com/) · [Overwolf](https://www.overwolf.com/) + [Firestone](https://www.firestoneapp.gg/)
+1. [Microsoft Store sayfasına gidin](https://apps.microsoft.com/store/detail/HS-Firestone-Launcher/9N0DOCV67Q5L)
+2. "Al" / "Get" butonuna tıklayarak yükleyin
+3. Uygulama otomatik olarak sistem tepsinize oturur
+
+> **Gereksinimler:** Windows 10 / 11 · [Hearthstone](https://hearthstone.blizzard.com/) · [Overwolf](https://www.overwolf.com/) + [Firestone](https://www.firestoneapp.gg/)
+
+MSIX paketi olarak dağıtıldığı için **ayıcılama imzalama (code signing) gerekmez** — Microsoft Store zaten uygulamayı imzalar ve SmartScreen uyarısı çıkmaz.
 
 ---
 
@@ -82,20 +86,9 @@ Hearthstone.exe starts
 
 ## 🔒 Security & SmartScreen
 
-Builds are fully automated via [GitHub Actions](.github/workflows/release.yml) — no manual steps, no unsigned binaries injected. You can audit every build step in the workflow file.
+MSIX paketi Microsoft Store üzerinden dağıtıldığı için **otomatik olarak Microsoft tarafından imzalanır**. SmartScreen uyarısı çıkarmaz, aycılık imzalama (code signing) gerektirmez.
 
-**If Windows shows "Windows protected your PC":**
-1. Click **More info**
-2. Click **Run anyway**
-
-This prompt appears because the app does not yet have an EV code-signing certificate (pending SSL.com open-source program approval). The source code and build pipeline are fully public.
-
-### Windows Startup
-
-When the app launches automatically at Windows startup, the same warning may appear.
-
-Follow the steps above to run the app.
-The app starts via the `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` registry key, so no administrator rights are required.
+Tüm derleme adımları [GitHub Actions](.github/workflows/release.yml) üzerinden otomatikleştirilmiştir ve kaynak kodu tamamen açıktır.
 
 ---
 

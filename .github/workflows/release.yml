@@ -1,4 +1,4 @@
-name: Build & Release
+name: Build & Release (MSIX + Store)
 
 on:
   workflow_dispatch:
@@ -50,51 +50,46 @@ jobs:
             --configuration Release `
             --logger "console;verbosity=normal"
 
-      - name: Build the executable
+      - name: Publish for MSIX
         run: dotnet publish HsFirestoneLauncher/HsFirestoneLauncher.csproj --configuration Release --runtime win-x64 --output out
 
-      # ── Code Signing via SSL.com eSigner (runs only when secrets are configured) ─
-      - name: Check signing credentials
-        id: check-sign
+      - name: Create MSIX Package
         shell: pwsh
-        env:
-          SSLCOM_USERNAME: ${{ secrets.SSLCOM_USERNAME }}
         run: |
-          $has = -not [string]::IsNullOrWhiteSpace($env:SSLCOM_USERNAME)
-          "enabled=$has" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
+          $publishDir = "out"
+          $msixOutput = "out\HsFirestoneLauncher.msix"
+          $manifestPath = "Package\Package.appxmanifest"
 
-      - name: Sign executable with SSL.com eSigner
-        if: steps.check-sign.outputs.enabled == 'true'
-        uses: sslcom/esigner-codesign@develop
-        with:
-          command: sign
-          username: ${{ secrets.SSLCOM_USERNAME }}
-          password: ${{ secrets.SSLCOM_PASSWORD }}
-          credential_id: ${{ secrets.SSLCOM_CREDENTIAL_ID }}
-          totp_secret: ${{ secrets.SSLCOM_TOTP_SECRET }}
-          file_path: out/HsFirestoneLauncher.exe
-          malware_block: false
-          environment_name: PROD
+          # MakeAppx ile MSIX paketi oluştur
+          # Windows SDK'nın makeappx.exe aracını kullanır
+          $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin\*" -Filter makeappx.exe -Recurse | Select-Object -First 1
+          if (-not $makeappx) {
+            Write-Error "makeappx.exe bulunamadı. Windows SDK yüklü olmayabilir."
+            exit 1
+          }
 
-      - name: Upload artifact
+          # Paketleme için gerekli dosyaları topla (publish output + manifest)
+          & $makeappx.FullName pack /o /h SHA256 /v /p $msixOutput /f $manifestPath /d $publishDir
+
+          Write-Host "MSIX oluşturuldu: $msixOutput"
+
+      - name: Upload MSIX Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: launcher
-          path: out/HsFirestoneLauncher.exe
+          name: launcher-msix
+          path: out/*.msix
 
   release:
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: launcher
-      - name: Create GitHub release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ needs.build.outputs.tag_name }}
-          name: ${{ needs.build.outputs.tag_name }}
-          generate_release_notes: true
-          files: HsFirestoneLauncher.exe
+          name: launcher-msix
+
+      - name: Publish to Microsoft Store
+        shell: pwsh
+        run: |
+          Write-Host "MSIX dosyası hazır: $(Get-ChildItem *.msix | Select-Object -First 1)"
+          Write-Host "El ile Microsoft Store Partner Center'a yükleyin veya Store Submission API kullanın."
+          Write-Host "Store ID: 9N0DOCV67Q5L"

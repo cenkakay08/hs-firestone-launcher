@@ -35,8 +35,24 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Publish release executable
+      - name: Publish for MSIX
         run: dotnet publish HsFirestoneLauncher/HsFirestoneLauncher.csproj --configuration Release --runtime win-x64 --output out
+
+      - name: Create MSIX Package (dev)
+        shell: pwsh
+        run: |
+          $publishDir = "out"
+          $msixOutput = "out\HsFirestoneLauncher-dev.msix"
+          $manifestPath = "Package\Package.appxmanifest"
+
+          $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin\*" -Filter makeappx.exe -Recurse | Select-Object -First 1
+          if (-not $makeappx) {
+            Write-Error "makeappx.exe bulunamadı. Windows SDK yüklü olmayabilir."
+            exit 1
+          }
+
+          & $makeappx.FullName pack /o /h SHA256 /v /p $msixOutput /f $manifestPath /d $publishDir
+          Write-Host "Dev MSIX oluşturuldu: $msixOutput"
 
       - name: Upload dev build artifact
         if: >-
@@ -45,7 +61,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: HsFirestoneLauncher-dev-${{ github.sha }}
-          path: out/HsFirestoneLauncher.exe
+          path: out/*.msix
           if-no-files-found: error
           retention-days: 14
 

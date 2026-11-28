@@ -4,31 +4,56 @@ namespace HsFirestoneLauncher
 {
     public static class StartupRegistration
     {
+        // MSIX paketli uygulama olduğu için Windows StartupTask API'si kullanılır.
+        // Manifest'teki windows.startupTask Extension'ıyla ilişkilidir.
+        private const string StartupTaskName = "HsFirestoneLauncherStartup";
+
         public static string BuildCommand(string executablePath)
         {
-            return "\"" + executablePath.Replace("\"", "\"\"") + "\"";
+            // MSIX'te registry komut satırı kullanımına gerek yoktur.
+            return executablePath;
         }
 
         public static bool MatchesExecutable(string? registryValue, string executablePath)
         {
-            if (string.IsNullOrWhiteSpace(registryValue))
-                return false;
+            // MSIX'te bu metod kullanılmaz, StartupTask durumu StartupTask API'den kontrol edilir.
+            return false;
+        }
 
-            string command = registryValue.Trim();
-            string expected = executablePath.Trim();
-
-            if (command.StartsWith("\"", StringComparison.Ordinal))
+        /// <summary>
+        /// Windows.StartupTask ile başlangıç durumunu döndürür.
+        /// </summary>
+        public static bool IsStartupEnabled()
+        {
+            try
             {
-                if (command.Length >= 2 &&
-                    command[command.Length - 1] == '"' &&
-                    command.Length == expected.Length + 2 &&
-                    string.Equals(command.Substring(1, expected.Length), expected, StringComparison.OrdinalIgnoreCase))
+                var task = Windows.ApplicationModel.StartupTask.GetAsync(StartupTaskName).AsTask().GetAwaiter().GetResult();
+                return task.State == Windows.ApplicationModel.StartupTaskState.Enabled;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Windows.StartupTask ile başlangıç durumunu ayarlar.
+        /// </summary>
+        public static void SetStartupEnabled(bool enabled)
+        {
+            try
+            {
+                var task = Windows.ApplicationModel.StartupTask.GetAsync(StartupTaskName).AsTask().GetAwaiter().GetResult();
+                if (enabled)
                 {
-                    return true;
+                    task.RequestEnableAsync().AsTask().GetAwaiter().GetResult();
+                }
+                else
+                {
+                    task.Disable();
                 }
             }
-
-            return string.Equals(command, expected, StringComparison.OrdinalIgnoreCase);
+            catch { }
         }
     }
 }

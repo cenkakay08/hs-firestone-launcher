@@ -5,20 +5,36 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <Nullable>enable</Nullable>
-    <PublishSingleFile>true</PublishSingleFile>
-    <SelfContained>false</SelfContained>
-    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishSingleFile>false</PublishSingleFile>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ApplicationIcon>..\assets\app.ico</ApplicationIcon>
+    <EnablePreviewMsixTooling>true</EnablePreviewMsixTooling>
+    <WindowsAppSelfContainerCheck>true</WindowsAppSelfContainerCheck>
+    <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
+    <AppxBundle>Never</AppxBundle>
+    <AppxPackageOutputPath>..\..\out\msix</AppxPackageOutputPath>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="System.Management" Version="7.0.0" />
+    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.22621.2300" />
   </ItemGroup>
 
   <ItemGroup>
     <Compile Include="..\Program.cs" Link="Program.cs" />
     <Compile Include="..\LangData.cs" Link="LangData.cs" />
     <Compile Include="..\StartupRegistration.cs" Link="StartupRegistration.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\assets\app.ico">
+      <Link>Assets\app.ico</Link>
+    </Content>
+    <Content Include="..\Package\Package.appxmanifest">
+      <Link>Package.appxmanifest</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
