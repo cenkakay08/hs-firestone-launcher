@@ -60,7 +60,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: launcher-msix
-          path: out/*.msix
+          path: out/**/*.msix
 
   release:
     needs: build
@@ -73,6 +73,10 @@ jobs:
       - name: Publish to Microsoft Store
         shell: pwsh
         run: |
-          Write-Host "MSIX file is ready: $(Get-ChildItem *.msix | Select-Object -First 1)"
+          $package = Get-ChildItem -Path . -Filter '*.msix' -Recurse | Select-Object -First 1
+          if ($null -eq $package) {
+            throw "No MSIX package was downloaded."
+          }
+          Write-Host "MSIX file is ready: $($package.FullName)"
           Write-Host "Upload manually to Microsoft Store Partner Center or use Store Submission API."
           Write-Host "Store ID: 9N0DOCV67Q5L"
