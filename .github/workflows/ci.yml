@@ -36,7 +36,7 @@ jobs:
           dotnet-version: '8.0.x'
 
       - name: Publish for MSIX
-        run: dotnet publish HsFirestoneLauncher/HsFirestoneLauncher.csproj --configuration Release --runtime win-x64 --output out
+        run: dotnet publish HsFirestoneLauncher/HsFirestoneLauncher.csproj --configuration Release --runtime win-x64 --output out /p:TargetPlatformVersion=10.0.22621.0
 
       - name: Create MSIX Package (dev)
         shell: pwsh
@@ -47,12 +47,12 @@ jobs:
 
           $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin\*" -Filter makeappx.exe -Recurse | Select-Object -First 1
           if (-not $makeappx) {
-            Write-Error "makeappx.exe bulunamadı. Windows SDK yüklü olmayabilir."
+            Write-Error "makeappx.exe not found. Windows SDK may not be installed."
             exit 1
           }
 
           & $makeappx.FullName pack /o /h SHA256 /v /p $msixOutput /f $manifestPath /d $publishDir
-          Write-Host "Dev MSIX oluşturuldu: $msixOutput"
+          Write-Host "Dev MSIX created: $msixOutput"
 
       - name: Upload dev build artifact
         if: >-

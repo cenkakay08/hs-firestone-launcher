@@ -51,7 +51,7 @@ jobs:
             --logger "console;verbosity=normal"
 
       - name: Publish for MSIX
-        run: dotnet publish HsFirestoneLauncher/HsFirestoneLauncher.csproj --configuration Release --runtime win-x64 --output out
+        run: dotnet publish HsFirestoneLauncher/HsFirestoneLauncher.csproj --configuration Release --runtime win-x64 --output out /p:TargetPlatformVersion=10.0.22621.0
 
       - name: Create MSIX Package
         shell: pwsh
@@ -60,18 +60,18 @@ jobs:
           $msixOutput = "out\HsFirestoneLauncher.msix"
           $manifestPath = "Package\Package.appxmanifest"
 
-          # MakeAppx ile MSIX paketi oluştur
-          # Windows SDK'nın makeappx.exe aracını kullanır
+          # Create MSIX package using makeappx.exe
+          # Uses Windows SDK's makeappx.exe tool
           $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin\*" -Filter makeappx.exe -Recurse | Select-Object -First 1
           if (-not $makeappx) {
             Write-Error "makeappx.exe bulunamadı. Windows SDK yüklü olmayabilir."
             exit 1
           }
 
-          # Paketleme için gerekli dosyaları topla (publish output + manifest)
+          # Gather required files for packaging (publish output + manifest)
           & $makeappx.FullName pack /o /h SHA256 /v /p $msixOutput /f $manifestPath /d $publishDir
 
-          Write-Host "MSIX oluşturuldu: $msixOutput"
+          Write-Host "MSIX package created: $msixOutput"
 
       - name: Upload MSIX Artifact
         uses: actions/upload-artifact@v4
