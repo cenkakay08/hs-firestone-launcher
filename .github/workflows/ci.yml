@@ -16,6 +16,22 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Validate MSIX package version format
+        run: |
+          python -c '
+          import re
+          import sys
+          import xml.etree.ElementTree as ET
+
+          root = ET.parse("Package/Package.appxmanifest").getroot()
+          identity = root.find("{http://schemas.microsoft.com/appx/manifest/foundation/windows10}Identity")
+          version = identity.get("Version") if identity is not None else ""
+          parts = version.split(".")
+          valid = re.fullmatch(r"\d+\.\d+\.\d+\.0", version) and all(int(part) <= 65535 for part in parts)
+          print(f"MSIX package version: {version}")
+          sys.exit(0 if valid else "Expected a four-part MSIX version x.y.z.0 with components <= 65535")
+          '
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v4
         with:
