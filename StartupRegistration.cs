@@ -4,24 +4,13 @@ namespace HsFirestoneLauncher
 {
     public static class StartupRegistration
     {
-        private const string StartupTaskName = "HsFirestoneLauncherStartup";
-
         public static string BuildCommand(string executablePath)
         {
-#if WINDOWS
-            // MSIX paketli uygulama olduğu için registry komut satırı kullanımına gerek yoktur.
-            return executablePath;
-#else
             return "\"" + executablePath.Replace("\"", "\"\"") + "\"";
-#endif
         }
 
         public static bool MatchesExecutable(string? registryValue, string executablePath)
         {
-#if WINDOWS
-            // MSIX'te bu metod kullanılmaz, StartupTask durumu StartupTask API'den kontrol edilir.
-            return false;
-#else
             if (string.IsNullOrWhiteSpace(registryValue))
                 return false;
 
@@ -40,51 +29,27 @@ namespace HsFirestoneLauncher
             }
 
             return string.Equals(command, expected, StringComparison.OrdinalIgnoreCase);
-#endif
         }
 
         /// <summary>
-        /// Windows.StartupTask ile başlangıç durumunu döndürür.
+        /// Startup is managed by the MSIX manifest's windows.startupTask extension
+        /// (Enabled="true" in Package.appxmanifest). Users can manage it via
+               /// Windows Settings > Apps > Startup.
         /// </summary>
         public static bool IsStartupEnabled()
         {
-#if WINDOWS
-            try
-            {
-                var task = Windows.ApplicationModel.StartupTask.GetAsync(StartupTaskName).AsTask().GetAwaiter().GetResult();
-                return task.State == Windows.ApplicationModel.StartupTaskState.Enabled;
-            }
-            catch
-            {
-                return false;
-            }
-#else
-            return false;
-#endif
+            return true;
         }
 
         /// <summary>
-        /// Windows.StartupTask ile başlangıç durumunu ayarlar.
+        /// No-op: startup task enable/disable is handled by the MSIX manifest,
+        /// not by runtime registry changes. The windows.startupTask extension
+        /// in Package.appxmanifest controls auto-start behavior.
         /// </summary>
         public static void SetStartupEnabled(bool enabled)
         {
-#if WINDOWS
-            try
-            {
-                var task = Windows.ApplicationModel.StartupTask.GetAsync(StartupTaskName).AsTask().GetAwaiter().GetResult();
-                if (enabled)
-                {
-                    task.RequestEnableAsync().AsTask().GetAwaiter().GetResult();
-                }
-                else
-                {
-                    task.Disable();
-                }
-            }
-            catch { }
-#else
-            // No-op on non-Windows platforms
-#endif
+            // MSIX startup is controlled by the manifest, not by registry.
+            // Users can toggle it in Windows Settings > Apps > Startup.
         }
     }
 }
