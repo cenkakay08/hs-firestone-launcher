@@ -20,7 +20,6 @@
 
   <ItemGroup>
     <PackageReference Include="System.Management" Version="7.0.0" />
-    <PackageReference Include="Microsoft.Windows.SDK.Contracts" Version="10.0.22621.2300" />
   </ItemGroup>
 
   <ItemGroup>
