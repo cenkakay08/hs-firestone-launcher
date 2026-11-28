@@ -62,7 +62,7 @@ jobs:
 
           # Create MSIX package using makeappx.exe
           # Uses Windows SDK's makeappx.exe tool
-          $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin\*" -Filter makeappx.exe -Recurse | Select-Object -First 1
+          $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin\*" -Filter makeappx.exe -Recurse | Where-Object { $_.DirectoryName -like "*x64*" } | Select-Object -First 1
           if (-not $makeappx) {
             Write-Error "makeappx.exe bulunamadı. Windows SDK yüklü olmayabilir."
             exit 1

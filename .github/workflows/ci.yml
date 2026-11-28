@@ -45,7 +45,7 @@ jobs:
           $msixOutput = "out\HsFirestoneLauncher-dev.msix"
           $manifestPath = "Package\Package.appxmanifest"
 
-          $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin\*" -Filter makeappx.exe -Recurse | Select-Object -First 1
+          $makeappx = Get-ChildItem -Path "C:\Program Files (x86)\Windows Kits\10\bin\*" -Filter makeappx.exe -Recurse | Where-Object { $_.DirectoryName -like "*x64*" } | Select-Object -First 1
           if (-not $makeappx) {
             Write-Error "makeappx.exe not found. Windows SDK may not be installed."
             exit 1
