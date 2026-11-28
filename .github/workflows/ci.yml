@@ -35,8 +35,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Publish for MSIX
-        run: dotnet publish HsFirestoneLauncher/HsFirestoneLauncher.csproj --configuration Release --runtime win-x64 --output out /p:TargetPlatformVersion=10.0.22621.0 /p:GenerateAppxPackage=true /p:AppxBundle=Never
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build MSIX package
+        run: msbuild Package\HsFirestoneLauncher.Package.wapproj /restore /p:Configuration=Release /p:Platform=x64
 
       - name: Upload dev build artifact
         if: >-

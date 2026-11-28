@@ -9,13 +9,6 @@
     <SelfContained>true</SelfContained>
     <RuntimeIdentifier>win-x64</RuntimeIdentifier>
     <ApplicationIcon>..\assets\app.ico</ApplicationIcon>
-    <EnablePreviewMsixTooling>true</EnablePreviewMsixTooling>
-    <WindowsAppSelfContainerCheck>true</WindowsAppSelfContainerCheck>
-    <GenerateAppInstallerFile>false</GenerateAppInstallerFile>
-    <AppxBundle>Never</AppxBundle>
-    <AppxPackageOutputPath>..\..\out\msix</AppxPackageOutputPath>
-    <TargetPlatformVersion>10.0.22621.0</TargetPlatformVersion>
-    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -26,16 +19,6 @@
     <Compile Include="..\Program.cs" Link="Program.cs" />
     <Compile Include="..\LangData.cs" Link="LangData.cs" />
     <Compile Include="..\StartupRegistration.cs" Link="StartupRegistration.cs" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="..\assets\app.ico">
-      <Link>Assets\app.ico</Link>
-    </Content>
-    <Content Include="..\Package\Package.appxmanifest">
-      <Link>Package.appxmanifest</Link>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
   </ItemGroup>
 
 </Project>
