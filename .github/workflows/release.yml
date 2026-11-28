@@ -11,6 +11,8 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write
     outputs:
       tag_name: ${{ steps.version.outputs.tag_name }}
     steps:
@@ -22,20 +24,47 @@ jobs:
         id: version
         shell: pwsh
         run: |
+          $manifestPath = "Package/Package.appxmanifest"
+          [xml]$manifest = Get-Content -Raw $manifestPath
+          $identity = $manifest.SelectSingleNode("/*[local-name()='Package']/*[local-name()='Identity']")
+          if ($null -eq $identity) {
+            throw "Could not find package identity in $manifestPath."
+          }
+
+          $currentVersion = $identity.GetAttribute("Version")
+          if ($currentVersion -notmatch '^(\d+)\.(\d+)\.(\d+)\.0$') {
+            throw "Manifest version '$currentVersion' must use the format x.y.z.0."
+          }
+          $packageVersion = [version]$currentVersion
+
           if ("${{ github.ref_type }}" -eq "tag") {
-            $tag = "${{ github.ref_name }}"
+            if ("${{ github.ref_name }}" -notmatch '^v(\d+)\.(\d+)\.(\d+)$') {
+              throw "Release tag '${{ github.ref_name }}' must use the format vX.Y.Z."
+            }
+            $packageVersion = [version]"$($Matches[1]).$($Matches[2]).$($Matches[3]).0"
           } else {
-            $latest = git tag --sort=-v:refname | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } | Select-Object -First 1
-            if ($latest -match '^v(\d+)\.(\d+)\.(\d+)$') {
-              $major = [int]$Matches[1]
-              $minor = [int]$Matches[2]
-              $patch = [int]$Matches[3] + 1
-              $tag = "v$major.$minor.$patch"
-            } else {
-              $tag = "v0.1.0"
+            $latestTag = git tag --sort=-v:refname |
+              Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } |
+              Select-Object -First 1
+
+            if ($latestTag -match '^v(\d+)\.(\d+)\.(\d+)$') {
+              $latestVersion = [version]"$($Matches[1]).$($Matches[2]).$($Matches[3]).0"
+              if ($packageVersion -le $latestVersion) {
+                $packageVersion = [version]"$($latestVersion.Major).$($latestVersion.Minor).$($latestVersion.Build + 1).0"
+              }
             }
           }
-          Write-Host "Release tag: $tag"
+
+          if ($packageVersion.Major -gt 65535 -or $packageVersion.Minor -gt 65535 -or $packageVersion.Build -gt 65535) {
+            throw "Package version '$packageVersion' exceeds MSIX version component limits."
+          }
+
+          $version = "$($packageVersion.Major).$($packageVersion.Minor).$($packageVersion.Build).0"
+          $identity.SetAttribute("Version", $version)
+          $manifest.Save((Resolve-Path $manifestPath))
+
+          $tag = "v$($packageVersion.Major).$($packageVersion.Minor).$($packageVersion.Build)"
+          Write-Host "Building package version: $version ($tag)"
           "tag_name=$tag" | Out-File -FilePath $env:GITHUB_OUTPUT -Append
 
       - name: Setup .NET
@@ -61,6 +90,18 @@ jobs:
         with:
           name: launcher-msix
           path: out/**/*.msix
+
+      - name: Record packaged version
+        shell: pwsh
+        env:
+          TAG_NAME: ${{ steps.version.outputs.tag_name }}
+        run: |
+          if ("${{ github.ref_type }}" -ne "tag") {
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git tag "$env:TAG_NAME"
+            git push origin "$env:TAG_NAME"
+          }
 
   release:
     needs: build
