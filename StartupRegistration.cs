@@ -4,20 +4,43 @@ namespace HsFirestoneLauncher
 {
     public static class StartupRegistration
     {
-        // MSIX paketli uygulama olduğu için Windows StartupTask API'si kullanılır.
-        // Manifest'teki windows.startupTask Extension'ıyla ilişkilidir.
         private const string StartupTaskName = "HsFirestoneLauncherStartup";
 
         public static string BuildCommand(string executablePath)
         {
-            // MSIX'te registry komut satırı kullanımına gerek yoktur.
+#if WINDOWS
+            // MSIX paketli uygulama olduğu için registry komut satırı kullanımına gerek yoktur.
             return executablePath;
+#else
+            return "\"" + executablePath.Replace("\"", "\"\"") + "\"";
+#endif
         }
 
         public static bool MatchesExecutable(string? registryValue, string executablePath)
         {
+#if WINDOWS
             // MSIX'te bu metod kullanılmaz, StartupTask durumu StartupTask API'den kontrol edilir.
             return false;
+#else
+            if (string.IsNullOrWhiteSpace(registryValue))
+                return false;
+
+            string command = registryValue.Trim();
+            string expected = executablePath.Trim();
+
+            if (command.StartsWith("\"", StringComparison.Ordinal))
+            {
+                if (command.Length >= 2 &&
+                    command[command.Length - 1] == '"' &&
+                    command.Length == expected.Length + 2 &&
+                    string.Equals(command.Substring(1, expected.Length), expected, StringComparison.OrdinalIgnoreCase))
+                {
+                    return true;
+                }
+            }
+
+            return string.Equals(command, expected, StringComparison.OrdinalIgnoreCase);
+#endif
         }
 
         /// <summary>
@@ -25,6 +48,7 @@ namespace HsFirestoneLauncher
         /// </summary>
         public static bool IsStartupEnabled()
         {
+#if WINDOWS
             try
             {
                 var task = Windows.ApplicationModel.StartupTask.GetAsync(StartupTaskName).AsTask().GetAwaiter().GetResult();
@@ -34,6 +58,9 @@ namespace HsFirestoneLauncher
             {
                 return false;
             }
+#else
+            return false;
+#endif
         }
 
         /// <summary>
@@ -41,6 +68,7 @@ namespace HsFirestoneLauncher
         /// </summary>
         public static void SetStartupEnabled(bool enabled)
         {
+#if WINDOWS
             try
             {
                 var task = Windows.ApplicationModel.StartupTask.GetAsync(StartupTaskName).AsTask().GetAwaiter().GetResult();
@@ -54,6 +82,9 @@ namespace HsFirestoneLauncher
                 }
             }
             catch { }
+#else
+            // No-op on non-Windows platforms
+#endif
         }
     }
 }
