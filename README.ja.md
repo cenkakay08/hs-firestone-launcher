@@ -1,4 +1,5 @@
-# HS-Firestone Launcher
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcherのシステムトレイアイコン" width="96" /></p>
+<h1 align="center" id="hs-firestone-launcher">HS-Firestone Launcher</h1>
 
 > **言語:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
 
@@ -10,7 +11,6 @@
 
 **HS-Firestone Launcher** は、**Hearthstone** の起動時に **Overwolf** と **Firestone** を自動的に起動し、Hearthstone の終了時にすべての Overwolf バックグラウンドプロセスを終了します。
 
-<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcherのシステムトレイアイコン" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
 
 ## ✨ 機能

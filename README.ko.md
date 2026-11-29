@@ -1,4 +1,5 @@
-# HS-Firestone Launcher
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher 시스템 트레이 아이콘" width="96" /></p>
+<h1 align="center" id="hs-firestone-launcher">HS-Firestone Launcher</h1>
 
 > **언어:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
 
@@ -10,7 +11,6 @@
 
 **HS-Firestone Launcher**는 **Hearthstone** 시작 시 **Overwolf**와 **Firestone**을 자동 실행하고, Hearthstone 종료 시 모든 Overwolf 백그라운드 프로세스를 정리합니다.
 
-<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher 시스템 트레이 아이콘" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
 
 ## ✨ 기능
