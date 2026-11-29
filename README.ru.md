@@ -4,14 +4,14 @@
 
 > **Автоматический менеджер Overwolf и Firestone для Hearthstone в Windows** — не требует настройки и работает в системном трее.
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![Сборка и выпуск](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![Лицензия: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Платформа](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 **HS-Firestone Launcher** автоматически запускает **Overwolf** и **Firestone**, когда запускается **Hearthstone**, и завершает фоновые процессы Overwolf при выходе из игры.
 
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher: значок в системном трее" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
-<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" /></p>
 
 ## ✨ Возможности
 
@@ -42,7 +42,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 Участие
 
-Pull request приветствуются. Создайте ветку от `dev` и отправьте PR в `dev`.
+Будем рады вашему участию. Создайте ветку от `dev` и откройте запрос на слияние (PR) в `dev`.
 
 ## 📄 Лицензия
 
