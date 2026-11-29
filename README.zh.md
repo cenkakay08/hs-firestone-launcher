@@ -11,6 +11,7 @@
 **HS-Firestone Launcher** 会在 **Hearthstone** 启动时自动启动 **Overwolf** 和 **Firestone**，并在 Hearthstone 退出时清理所有 Overwolf 后台进程。
 
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" /></p>
 
 ## ✨ 功能
 
