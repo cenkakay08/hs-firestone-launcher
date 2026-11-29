@@ -13,6 +13,8 @@
 
 <p align="center">
   <img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" />
+</p>
+<p align="center">
   <img src="assets/screenshot.png" alt="HS-Firestone Launcher System Tray Flyout" />
 </p>
 
