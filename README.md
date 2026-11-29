@@ -1,5 +1,7 @@
 # HS-Firestone Launcher
 
+> **Languages:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
+
 > **Automatic Overwolf & Firestone manager for Hearthstone on Windows** — zero config, lives in your system tray.
 
 [![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
@@ -35,15 +37,15 @@
 
 ## 📥 Download & Install
 
-**Microsoft Store'dan önerilen yöntem:**
+**Recommended method: Microsoft Store**
 
-1. [Microsoft Store sayfasına gidin](https://apps.microsoft.com/store/detail/HS-Firestone-Launcher/9N0DOCV67Q5L)
-2. "Al" / "Get" butonuna tıklayarak yükleyin
-3. Uygulama otomatik olarak sistem tepsinize oturur
+1. Visit the [Microsoft Store page](https://apps.microsoft.com/store/detail/HS-Firestone-Launcher/9N0DOCV67Q5L)
+2. Click **Get** to install the app
+3. The app will automatically appear in your system tray
 
-> **Gereksinimler:** Windows 10 / 11 · [Hearthstone](https://hearthstone.blizzard.com/) · [Overwolf](https://www.overwolf.com/) + [Firestone](https://www.firestoneapp.gg/)
+> **Requirements:** Windows 10 / 11 · [Hearthstone](https://hearthstone.blizzard.com/) · [Overwolf](https://www.overwolf.com/) + [Firestone](https://www.firestoneapp.gg/)
 
-MSIX paketi olarak dağıtıldığı için **ayıcılama imzalama (code signing) gerekmez** — Microsoft Store zaten uygulamayı imzalar ve SmartScreen uyarısı çıkmaz.
+Distributed as an MSIX package, so **code signing is not required** — Microsoft Store signs the application and it does not trigger a SmartScreen warning.
 
 ---
 
@@ -86,7 +88,7 @@ Hearthstone.exe starts
 
 ## 🔒 Security & SmartScreen
 
-MSIX paketi Microsoft Store üzerinden dağıtıldığı için **otomatik olarak Microsoft tarafından imzalanır**. SmartScreen uyarısı çıkarmaz, aycılık imzalama (code signing) gerektirmez.
+The MSIX package distributed through Microsoft Store is **automatically signed by Microsoft**. It does not trigger a SmartScreen warning and does not require separate code signing.
 
 Tüm derleme adımları [GitHub Actions](.github/workflows/release.yml) üzerinden otomatikleştirilmiştir ve kaynak kodu tamamen açıktır.
 

@@ -1,0 +1,48 @@
+# HS-Firestone Launcher
+
+> **Langues :** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
+
+> **Gestionnaire automatique d'Overwolf et Firestone pour Hearthstone sous Windows** — aucune configuration, fonctionne depuis la zone de notification.
+
+[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+
+**HS-Firestone Launcher** lance automatiquement **Overwolf** et **Firestone** au démarrage de **Hearthstone**, puis termine proprement tous les processus en arrière-plan d'Overwolf à la fermeture de Hearthstone.
+
+<p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
+
+## ✨ Fonctionnalités
+
+| Fonctionnalité | Détail |
+|---|---|
+| 🚀 **Lancement automatique** | Détecte `Hearthstone.exe` via WMI |
+| ⚡ **Nettoyage instantané** | Termine les processus Overwolf à la fermeture de Hearthstone |
+| 🔔 **Menu de la zone de notification** | Menu arrondi et sans bordure |
+| 🌗 **Thèmes clair et sombre** | Basculer avec le bouton Soleil/Lune |
+| 🌍 **12 langues** | Détection automatique de Windows et changement manuel |
+| 🔁 **Lancer au démarrage** | Activation en un clic |
+| 🛡️ **Instance unique** | Empêche les doublons avec un `Mutex` nommé |
+| 📦 **Sans installateur** | Un seul `.exe`, aucune configuration supplémentaire |
+
+## 📥 Téléchargement
+
+Utilisez de préférence le [Microsoft Store](https://apps.microsoft.com/store/detail/HS-Firestone-Launcher/9N0DOCV67Q5L), puis cliquez sur **Obtenir**.
+
+> **Prérequis :** Windows 10 / 11 · [Hearthstone](https://hearthstone.blizzard.com/) · [Overwolf](https://www.overwolf.com/) + [Firestone](https://www.firestoneapp.gg/)
+
+## 🏗️ Compiler depuis les sources
+
+```bash
+git clone https://github.com/cenkakay08/hs-firestone-launcher.git
+cd hs-firestone-launcher
+dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Release --runtime win-x64 --output out
+```
+
+## 🤝 Contribution
+
+Les pull requests sont les bienvenues. Créez une branche depuis `dev` puis ouvrez une PR vers `dev`.
+
+## 📄 Licence
+
+[MIT](LICENSE) © 2026 cenkakay08
