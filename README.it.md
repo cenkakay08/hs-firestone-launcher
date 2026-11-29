@@ -4,14 +4,14 @@
 
 > **Gestore automatico di Overwolf e Firestone per Hearthstone su Windows** — configurazione zero, sempre nell'area di notifica.
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![Compilazione e pubblicazione](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![Licenza: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Piattaforma](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 **HS-Firestone Launcher** avvia automaticamente **Overwolf** e **Firestone** quando **Hearthstone** si apre e termina tutti i processi Overwolf quando Hearthstone viene chiuso.
 
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher: icona dell'area di notifica" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
-<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" /></p>
 
 ## ✨ Funzioni
 
@@ -24,9 +24,9 @@
 | 🌍 **12 lingue** | Rileva la lingua di Windows e consente il cambio manuale |
 | 🔁 **Avvio con Windows** | Attivazione con un clic |
 | 🛡️ **Istanza unica** | Impedisce più istanze con un `Mutex` nominato |
-| 📦 **Nessun installer** | Un solo `.exe`, senza procedura guidata |
+| 📦 **Nessun programma di installazione** | Un solo `.exe`, senza procedura guidata |
 
-## 📥 Download
+## 📥 Scarica e installa
 
 Metodo consigliato: [Microsoft Store](https://apps.microsoft.com/store/detail/HS-Firestone-Launcher/9N0DOCV67Q5L). Fare clic su **Ottieni**.
 
@@ -42,7 +42,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 Contribuire
 
-Le pull request sono benvenute. Creare un ramo da `dev` e aprire una PR verso `dev`.
+I contributi sono benvenuti. Crea un ramo da `dev` e invia una richiesta di modifica (PR) verso `dev`.
 
 ## 📄 Licenza
 

@@ -4,14 +4,14 @@
 
 > **Windows용 Hearthstone Overwolf 및 Firestone 자동 관리자** — 설정 없이 시스템 트레이에서 실행됩니다.
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![빌드 및 배포](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![라이선스: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![플랫폼](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 **HS-Firestone Launcher**는 **Hearthstone** 시작 시 **Overwolf**와 **Firestone**을 자동 실행하고, Hearthstone 종료 시 모든 Overwolf 백그라운드 프로세스를 정리합니다.
 
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher 시스템 트레이 아이콘" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
-<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" /></p>
 
 ## ✨ 기능
 
@@ -42,7 +42,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 기여
 
-Pull Request를 환영합니다. `dev`에서 브랜치를 만든 뒤 `dev`로 PR을 보내주세요.
+기여를 환영합니다. `dev`에서 작업 분기를 만든 뒤 `dev`를 대상으로 변경 제안(PR)을 보내주세요.
 
 ## 📄 라이선스
 

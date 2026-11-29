@@ -4,14 +4,14 @@
 
 > **Gestionnaire automatique d'Overwolf et Firestone pour Hearthstone sous Windows** — aucune configuration, fonctionne depuis la zone de notification.
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![Compilation et publication](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![Licence : MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Plateforme](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 **HS-Firestone Launcher** lance automatiquement **Overwolf** et **Firestone** au démarrage de **Hearthstone**, puis termine proprement tous les processus en arrière-plan d'Overwolf à la fermeture de Hearthstone.
 
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher : icône de la zone de notification" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
-<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" /></p>
 
 ## ✨ Fonctionnalités
 
@@ -42,7 +42,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 Contribution
 
-Les pull requests sont les bienvenues. Créez une branche depuis `dev` puis ouvrez une PR vers `dev`.
+Les contributions sont les bienvenues. Créez une branche à partir de `dev`, puis ouvrez une demande de fusion (PR) vers `dev`.
 
 ## 📄 Licence
 
