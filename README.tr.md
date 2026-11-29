@@ -1,4 +1,5 @@
-# HS-Firestone Launcher
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher sistem tepsisi simgesi" width="96" /></p>
+<h1 align="center" id="hs-firestone-launcher">HS-Firestone Launcher</h1>
 
 > **Diller:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
 
@@ -12,7 +13,6 @@
 **HS-Firestone Launcher**, Hearthstone başladığında **Overwolf** ve **Firestone** uygulamalarını otomatik olarak başlatan, Hearthstone kapandığında ise tüm Overwolf arka plan işlemlerini temiz şekilde sonlandıran hafif bir Windows sistem tepsisi aracıdır.
 
 <p align="center">
-  <img src="assets/tray-icon.png" alt="HS-Firestone Launcher sistem tepsisi simgesi" width="96" />
   <img src="assets/screenshot.png" alt="HS-Firestone Launcher Sistem Tepsisi Menüsü" />
 </p>
 

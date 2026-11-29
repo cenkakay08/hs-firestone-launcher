@@ -1,4 +1,5 @@
-# HS-Firestone Launcher
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher: ícone da área de notificação" width="96" /></p>
+<h1 align="center" id="hs-firestone-launcher">HS-Firestone Launcher</h1>
 
 > **Idiomas:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
 
@@ -10,7 +11,6 @@
 
 O **HS-Firestone Launcher** inicia automaticamente o **Overwolf** e o **Firestone** quando o **Hearthstone** começa e encerra todos os processos em segundo plano do Overwolf quando o Hearthstone é fechado.
 
-<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher: ícone da área de notificação" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
 
 ## ✨ Recursos
