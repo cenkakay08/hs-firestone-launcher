@@ -4,12 +4,13 @@
 
 > **Gerenciador automático do Overwolf e Firestone para Hearthstone no Windows** — sem configuração e sempre na bandeja do sistema.
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![Compilação e lançamento](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![Licença: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Plataforma](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 O **HS-Firestone Launcher** inicia automaticamente o **Overwolf** e o **Firestone** quando o **Hearthstone** começa e encerra todos os processos em segundo plano do Overwolf quando o Hearthstone é fechado.
 
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher: ícone da área de notificação" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
 
 ## ✨ Recursos
@@ -25,7 +26,7 @@ O **HS-Firestone Launcher** inicia automaticamente o **Overwolf** e o **Fireston
 | 🛡️ **Instância única** | Impede processos duplicados com um `Mutex` nomeado |
 | 📦 **Sem instalador** | Um único `.exe`, sem assistente de instalação |
 
-## 📥 Download
+## 📥 Baixar e instalar
 
 Método recomendado: [Microsoft Store](https://apps.microsoft.com/store/detail/HS-Firestone-Launcher/9N0DOCV67Q5L). Clique em **Obter**.
 
@@ -41,7 +42,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 Contribuição
 
-Pull requests são bem-vindas. Crie um branch a partir de `dev` e abra um PR para `dev`.
+Contribuições são bem-vindas. Crie uma ramificação a partir de `dev` e envie uma solicitação de integração (PR) para `dev`.
 
 ## 📄 Licença
 

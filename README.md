@@ -12,6 +12,7 @@
 **HS-Firestone Launcher** is a lightweight Windows system tray utility that automatically launches **Overwolf** and **Firestone** the moment **Hearthstone** starts, and cleanly kills all Overwolf background processes the moment Hearthstone exits — no manual intervention, no leftover RAM or CPU usage.
 
 <p align="center">
+  <img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" />
   <img src="assets/screenshot.png" alt="HS-Firestone Launcher System Tray Flyout" />
 </p>
 
@@ -90,7 +91,7 @@ Hearthstone.exe starts
 
 The MSIX package distributed through Microsoft Store is **automatically signed by Microsoft**. It does not trigger a SmartScreen warning and does not require separate code signing.
 
-Tüm derleme adımları [GitHub Actions](.github/workflows/release.yml) üzerinden otomatikleştirilmiştir ve kaynak kodu tamamen açıktır.
+All build steps are automated through [GitHub Actions](.github/workflows/release.yml), and the source code is fully open source.
 
 ---
 

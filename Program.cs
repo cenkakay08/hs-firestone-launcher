@@ -487,18 +487,17 @@ namespace HsFirestoneLauncher
 
         private static Icon NewStatusIcon(Color statusColor)
         {
+            const string resourceName = "HsFirestoneLauncher.assets.tray-icon.png";
+            using (var iconStream = typeof(TrayAppContext).Assembly.GetManifestResourceStream(resourceName)
+                ?? throw new InvalidOperationException($"Embedded tray icon resource '{resourceName}' was not found."))
+            using (var source = new Bitmap(iconStream))
             using (var bmp = new Bitmap(64, 64))
             using (var g = Graphics.FromImage(bmp))
             {
                 g.SmoothingMode = SmoothingMode.AntiAlias;
                 g.PixelOffsetMode = PixelOffsetMode.HighQuality;
-                g.Clear(Color.Transparent);
-
-                using (var bgBrush = new SolidBrush(Color.FromArgb(52, 73, 94)))
-                    g.FillEllipse(bgBrush, 0, 4, 58, 58);
-
-                using (var innerBrush = new SolidBrush(Color.FromArgb(93, 173, 226)))
-                    g.FillPolygon(innerBrush, new[] { new Point(29, 14), new Point(45, 33), new Point(29, 52), new Point(13, 33) });
+                g.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                g.DrawImage(source, 0, 0, 64, 64);
 
                 using (var statusBrush = new SolidBrush(statusColor))
                     g.FillEllipse(statusBrush, 38, 0, 24, 24);

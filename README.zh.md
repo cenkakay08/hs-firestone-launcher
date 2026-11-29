@@ -4,12 +4,13 @@
 
 > **适用于 Windows 的 Hearthstone Overwolf & Firestone 自动管理工具** — 零配置，在系统托盘中运行。
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![构建与发布](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![许可证：MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![平台](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 **HS-Firestone Launcher** 会在 **Hearthstone** 启动时自动启动 **Overwolf** 和 **Firestone**，并在 Hearthstone 退出时清理所有 Overwolf 后台进程。
 
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher 系统托盘图标" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
 
 ## ✨ 功能
@@ -41,7 +42,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 参与贡献
 
-欢迎提交 Pull Request。请从 `dev` 创建分支，并将 PR 提交到 `dev`。
+欢迎参与贡献。请从 `dev` 创建分支，并向 `dev` 提交更改请求（PR）。
 
 ## 📄 许可证
 

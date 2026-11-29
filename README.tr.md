@@ -4,14 +4,15 @@
 
 > **Windows üzerinde Hearthstone için otomatik Overwolf ve Firestone yöneticisi** — sıfır yapılandırma, sistem tepsisinde çalışır.
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![Derleme ve Yayın](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![Lisans: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![İşletim Sistemi](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 [![Latest Release](https://img.shields.io/github/v/release/cenkakay08/hs-firestone-launcher)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 **HS-Firestone Launcher**, Hearthstone başladığında **Overwolf** ve **Firestone** uygulamalarını otomatik olarak başlatan, Hearthstone kapandığında ise tüm Overwolf arka plan işlemlerini temiz şekilde sonlandıran hafif bir Windows sistem tepsisi aracıdır.
 
 <p align="center">
+  <img src="assets/tray-icon.png" alt="HS-Firestone Launcher sistem tepsisi simgesi" width="96" />
   <img src="assets/screenshot.png" alt="HS-Firestone Launcher Sistem Tepsisi Menüsü" />
 </p>
 
@@ -25,8 +26,8 @@
 | 🌗 **Karanlık ve Aydınlık Tema** | Güneş/Ay düğmesiyle tema değiştirir |
 | 🌍 **12 Dil** | Windows sistem dilini algılar ve manuel değiştirmeye izin verir |
 | 🔁 **Windows ile Başlatma** | Tek dokunuşla başlangıç ayarı |
-| 🛡️ **Tek Örnek** | Named `Mutex` ile ikinci çalıştırmayı engeller |
-| 📦 **Kurulum Gerektirmez** | Tek `.exe`, kurulum sihirbazı veya registry gereksizliği yok |
+| 🛡️ **Tek Örnek** | Adlandırılmış `Mutex` ile ikinci çalıştırmayı engeller |
+| 📦 **Kurulum Gerektirmez** | Tek `.exe`, kurulum sihirbazı veya kayıt defteri şişkinliği yok |
 
 ## 📥 İndirme ve Kurulum
 
@@ -79,7 +80,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 Katkıda Bulunma
 
-Pull request'lere açığız. Lütfen `dev` dalından ayrılın ve `dev` dalına PR açın.
+Katkılarınızı bekliyoruz. Lütfen `dev` dalından yeni bir dal oluşturup değişikliklerinizi `dev` hedefli birleştirme isteği (PR) olarak gönderin.
 
 ## 📄 Lisans
 

@@ -19,6 +19,9 @@
     <Compile Include="..\Program.cs" Link="Program.cs" />
     <Compile Include="..\LangData.cs" Link="LangData.cs" />
     <Compile Include="..\StartupRegistration.cs" Link="StartupRegistration.cs" />
+    <EmbeddedResource Include="..\assets\tray-icon.png">
+      <LogicalName>HsFirestoneLauncher.assets.tray-icon.png</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

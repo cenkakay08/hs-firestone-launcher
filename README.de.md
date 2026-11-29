@@ -4,12 +4,13 @@
 
 > **Automatische Overwolf- und Firestone-Verwaltung für Hearthstone unter Windows** — ohne Einrichtung direkt in der Taskleiste.
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![Erstellen und veröffentlichen](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![Lizenz: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Plattform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 **HS-Firestone Launcher** startet automatisch **Overwolf** und **Firestone**, sobald **Hearthstone** beginnt, und beendet alle Overwolf-Hintergrundprozesse, sobald Hearthstone beendet wird.
 
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher – Symbol im Infobereich" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
 
 ## ✨ Funktionen
@@ -25,7 +26,7 @@
 | 🛡️ **Einzelinstanz** | Verhindert doppelte Prozesse mit einer benannten `Mutex` |
 | 📦 **Keine Installation** | Einzelne `.exe` ohne Einrichtungsassistent |
 
-## 📥 Download und Installation
+## 📥 Herunterladen und installieren
 
 **Empfohlene Methode: Microsoft Store**
 
@@ -45,7 +46,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 Mitwirken
 
-Pull Requests sind willkommen. Bitte erstellen Sie einen Branch von `dev` und öffnen Sie einen PR gegen `dev`.
+Beiträge sind willkommen. Bitte erstellen Sie einen Zweig von `dev` und reichen Sie einen PR für `dev` ein.
 
 ## 📄 Lizenz
 

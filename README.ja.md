@@ -4,12 +4,13 @@
 
 > **Windows版 Hearthstone 向け Overwolf & Firestone 自動管理ツール** — 設定不要でシステムトレイから動作します。
 
-[![Build & Release](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
+[![ビルドとリリース](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml/badge.svg)](https://github.com/cenkakay08/hs-firestone-launcher/actions/workflows/release.yml)
+[![ライセンス: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![対応環境](https://img.shields.io/badge/platform-Windows%2010%2F11-informational)](https://github.com/cenkakay08/hs-firestone-launcher/releases/latest)
 
 **HS-Firestone Launcher** は、**Hearthstone** の起動時に **Overwolf** と **Firestone** を自動的に起動し、Hearthstone の終了時にすべての Overwolf バックグラウンドプロセスを終了します。
 
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcherのシステムトレイアイコン" width="96" /></p>
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
 
 ## ✨ 機能
@@ -41,7 +42,7 @@ dotnet publish HsFirestoneLauncher\HsFirestoneLauncher.csproj --configuration Re
 
 ## 🤝 コントリビューション
 
-プルリクエストを歓迎します。`dev` からブランチを作成し、`dev` に PR を送ってください。
+貢献を歓迎します。`dev` から作業用ブランチを作成し、`dev` 宛ての変更提案（PR）を作成してください。
 
 ## 📄 ライセンス
 
