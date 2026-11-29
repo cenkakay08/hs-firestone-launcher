@@ -14,6 +14,7 @@
 <p align="center">
   <img src="assets/screenshot.png" alt="HS-Firestone Launcher Sistem Tepsisi Menüsü" />
 </p>
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher sistem tepsisi simgesi" width="96" /></p>
 
 ## ✨ Özellikler
 

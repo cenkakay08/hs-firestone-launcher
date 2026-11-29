@@ -11,6 +11,7 @@
 O **HS-Firestone Launcher** inicia automaticamente o **Overwolf** e o **Firestone** quando o **Hearthstone** começa e encerra todos os processos em segundo plano do Overwolf quando o Hearthstone é fechado.
 
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" /></p>
 
 ## ✨ Recursos
 

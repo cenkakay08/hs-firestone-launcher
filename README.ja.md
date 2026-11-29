@@ -11,6 +11,7 @@
 **HS-Firestone Launcher** は、**Hearthstone** の起動時に **Overwolf** と **Firestone** を自動的に起動し、Hearthstone の終了時にすべての Overwolf バックグラウンドプロセスを終了します。
 
 <p align="center"><img src="assets/screenshot.png" alt="HS-Firestone Launcher" /></p>
+<p align="center"><img src="assets/tray-icon.png" alt="HS-Firestone Launcher tray icon" width="96" /></p>
 
 ## ✨ 機能
 
