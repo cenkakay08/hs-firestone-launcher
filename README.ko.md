@@ -2,6 +2,7 @@
 <h1 align="center" id="hs-firestone-launcher">HS-Firestone Launcher</h1>
 
 > **언어:** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
+> [🌐 프로젝트 웹사이트](https://cenkakay08.github.io/hs-firestone-launcher/)
 
 > **Windows용 Hearthstone Overwolf 및 Firestone 자동 관리자** — 설정 없이 시스템 트레이에서 실행됩니다.
 
@@ -28,7 +29,7 @@
 
 ## 📥 다운로드
 
-추천 방법: [Microsoft Store](https://apps.microsoft.com/store/detail/HS-Firestone-Launcher/9N0DOCV67Q5L)에서 **받기**를 클릭하세요.
+추천 방법: [Microsoft Store](https://apps.microsoft.com/detail/9N0D0CV67Q5L)에서 **받기**를 클릭하세요.
 
 > **필수 요구 사항:** Windows 10 / 11 · [Hearthstone](https://hearthstone.blizzard.com/) · [Overwolf](https://www.overwolf.com/) + [Firestone](https://www.firestoneapp.gg/)
 
