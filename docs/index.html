@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101426">
+  <meta name="description" content="A lightweight Windows tray app that automatically starts Overwolf and Firestone with Hearthstone, then cleans up when you finish playing.">
+  <meta property="og:title" content="HS-Firestone Launcher">
+  <meta property="og:description" content="Automatic Overwolf and Firestone management for Hearthstone on Windows.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://cenkakay08.github.io/hs-firestone-launcher/assets/screenshot.png">
+  <title>HS-Firestone Launcher</title>
+  <link rel="icon" href="assets/tray-icon.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, "Segoe UI", sans-serif;
+      background: #101426;
+      color: #f5f7ff;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+      --muted: #aab3cc;
+      --panel: #191f35;
+      --line: #2a324d;
+      --accent: #73a7ff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 70% 8%, #26345d 0, transparent 38rem),
+        #101426;
+      min-height: 100vh;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 24px 0;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .brand img { width: 42px; height: 42px; border-radius: 12px; }
+
+    .languages { display: flex; gap: 8px; }
+
+    .languages button {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      padding: 8px 13px;
+      font: inherit;
+    }
+
+    .languages button[aria-pressed="true"] {
+      border-color: var(--accent);
+      color: #fff;
+      background: #26375d;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 52px;
+      align-items: center;
+      padding: 68px 0 76px;
+    }
+
+    .eyebrow {
+      color: #9ebdff;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 4.7rem);
+      letter-spacing: -.055em;
+      line-height: 1.02;
+      margin: 16px 0;
+    }
+
+    h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.035em; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.16rem;
+      line-height: 1.7;
+      max-width: 590px;
+    }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+
+    .button {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 19px;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .button.primary {
+      background: #77a6ff;
+      border-color: #77a6ff;
+      color: #101426;
+    }
+
+    .button:hover { transform: translateY(-1px); }
+    .button:focus-visible, .languages button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+    .preview {
+      background: linear-gradient(145deg, #242d4b, #171c30);
+      border: 1px solid #34405f;
+      border-radius: 24px;
+      box-shadow: 0 24px 80px #05081180;
+      padding: 15px;
+      transform: rotate(1.5deg);
+    }
+
+    .preview img { display: block; width: 100%; border-radius: 14px; }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      color: var(--muted);
+      font-size: .92rem;
+      margin-top: 22px;
+    }
+
+    .section { padding: 58px 0; border-top: 1px solid var(--line); }
+    .section-intro { color: var(--muted); line-height: 1.7; max-width: 660px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h3 { margin: 0 0 10px; }
+    .card p { color: var(--muted); line-height: 1.6; margin: 0; }
+    .icon { font-size: 1.5rem; margin-bottom: 12px; }
+
+    .cta {
+      align-items: center;
+      background: linear-gradient(120deg, #202c4c, #191f35);
+      border: 1px solid #34405f;
+      border-radius: 20px;
+      display: flex;
+      gap: 24px;
+      justify-content: space-between;
+      margin: 30px 0 64px;
+      padding: 28px;
+    }
+
+    .cta h2 { margin: 0 0 8px; }
+    .cta p { color: var(--muted); margin: 0; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .9rem;
+      padding: 22px 0 34px;
+    }
+
+    footer a { color: #c5d5ff; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 42px 0 54px; }
+      .preview { max-width: 480px; transform: none; }
+      .grid { grid-template-columns: 1fr; }
+      .cta { align-items: flex-start; flex-direction: column; }
+    }
+
+    @media (max-width: 420px) {
+      .wrap { width: min(100% - 28px, 1080px); }
+      header { align-items: flex-start; flex-direction: column; }
+      h1 { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="#top">
+        <img src="assets/tray-icon.png" alt="">
+        <span>HS-Firestone Launcher</span>
+      </a>
+      <nav class="languages" aria-label="Language">
+        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+        <button type="button" data-set-lang="tr" aria-pressed="false">Türkçe</button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero" data-lang-panel="en">
+        <div>
+          <div class="eyebrow">A smoother Hearthstone setup</div>
+          <h1>Play Hearthstone.<br>We’ll handle the rest.</h1>
+          <p class="lead">Automatically start Overwolf and Firestone when Hearthstone launches, then clean up their background processes when you’re done.</p>
+          <div class="actions">
+            <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Get it from Microsoft Store</a>
+            <a class="button" href="ms-windows-store://pdp/?productid=9N0D0CV67Q5L">Open in Store app</a>
+            <a class="button" href="https://github.com/cenkakay08/hs-firestone-launcher">View source</a>
+          </div>
+          <div class="facts"><span>Free on Microsoft Store</span><span>Windows 10 / 11</span><span>12 languages</span></div>
+        </div>
+        <div class="preview"><img src="assets/screenshot.png" alt="HS-Firestone Launcher settings in the Windows system tray"></div>
+      </section>
+
+      <section class="hero" data-lang-panel="tr" hidden>
+        <div>
+          <div class="eyebrow">Hearthstone deneyiminiz daha kolay</div>
+          <h1>Hearthstone’a odaklan.<br>Gerisini biz halledelim.</h1>
+          <p class="lead">Hearthstone açıldığında Overwolf ve Firestone’u otomatik başlatır; oyun bittiğinde arka plan işlemlerini temizler.</p>
+          <div class="actions">
+            <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Microsoft Store’dan indir</a>
+            <a class="button" href="ms-windows-store://pdp/?productid=9N0D0CV67Q5L">Store uygulamasında aç</a>
+            <a class="button" href="https://github.com/cenkakay08/hs-firestone-launcher">Kaynak kodu</a>
+          </div>
+          <div class="facts"><span>Microsoft Store’da ücretsiz</span><span>Windows 10 / 11</span><span>12 dil</span></div>
+        </div>
+        <div class="preview"><img src="assets/screenshot.png" alt="HS-Firestone Launcher sistem tepsisi ayarları"></div>
+      </section>
+
+      <section class="section" data-lang-panel="en">
+        <h2>Lightweight, automatic, out of your way.</h2>
+        <p class="section-intro">A small system-tray companion that takes care of starting and stopping the tools you use with Hearthstone.</p>
+        <div class="grid">
+          <article class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Starts when you play</h3><p>Detects Hearthstone and launches Overwolf, so Firestone is ready when you need it.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🧹</div><h3>Cleans up after</h3><p>When Hearthstone closes, related Overwolf background processes are shut down.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🎛️</div><h3>Simple tray controls</h3><p>Manage auto-sync, Windows startup, appearance, and language from the tray flyout.</p></article>
+        </div>
+      </section>
+
+      <section class="section" data-lang-panel="tr" hidden>
+        <h2>Hafif, otomatik ve işinizi bölmez.</h2>
+        <p class="section-intro">Hearthstone ile kullandığınız araçları başlatıp durduran küçük bir sistem tepsisi yardımcısı.</p>
+        <div class="grid">
+          <article class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Oyun başlayınca açılır</h3><p>Hearthstone’u algılar ve Overwolf’u başlatır; Firestone oynamaya hazır olur.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🧹</div><h3>İşiniz bitince temizler</h3><p>Hearthstone kapandığında ilgili Overwolf arka plan işlemlerini sonlandırır.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🎛️</div><h3>Kolay tepsi kontrolleri</h3><p>Otomatik eşitleme, Windows başlangıcı, görünüm ve dil ayarlarını tepsi menüsünden yönetin.</p></article>
+        </div>
+      </section>
+
+      <section class="cta" data-lang-panel="en">
+        <div><h2>Ready for your next match?</h2><p>Install HS-Firestone Launcher from Microsoft Store.</p></div>
+        <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Open Microsoft Store</a>
+      </section>
+      <section class="cta" data-lang-panel="tr" hidden>
+        <div><h2>Sonraki maçına hazır mısın?</h2><p>HS-Firestone Launcher’ı Microsoft Store’dan yükle.</p></div>
+        <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Microsoft Store’u aç</a>
+      </section>
+    </main>
+
+    <footer>
+      <span data-lang-panel="en">Built for Hearthstone players. </span>
+      <span data-lang-panel="tr" hidden>Hearthstone oyuncuları için geliştirildi. </span>
+      <a href="https://github.com/cenkakay08/hs-firestone-launcher">GitHub</a>
+      <span> · </span>
+      <a href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Microsoft Store</a>
+    </footer>
+  </div>
+  <script>
+    const languageButtons = document.querySelectorAll("[data-set-lang]");
+    const languagePanels = document.querySelectorAll("[data-lang-panel]");
+
+    function setLanguage(language) {
+      document.documentElement.lang = language;
+      languagePanels.forEach((panel) => {
+        panel.hidden = panel.dataset.langPanel !== language;
+      });
+      languageButtons.forEach((button) => {
+        button.setAttribute("aria-pressed", String(button.dataset.setLang === language));
+      });
+    }
+
+    languageButtons.forEach((button) => {
+      button.addEventListener("click", () => setLanguage(button.dataset.setLang));
+    });
+
+    setLanguage(new URLSearchParams(window.location.search).get("lang") === "tr" ? "tr" : "en");
+  </script>
+</body>
+</html>

@@ -5,8 +5,10 @@ on:
   push:
     branches:
       - main
-    tags:
-      - "v*"
+
+concurrency:
+  group: store-release-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -96,7 +98,7 @@ jobs:
         env:
           TAG_NAME: ${{ steps.version.outputs.tag_name }}
         run: |
-          if ("${{ github.ref_type }}" -ne "tag") {
+          if ("${{ github.event_name }}" -eq "push" -and "${{ github.ref }}" -eq "refs/heads/main") {
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git tag "$env:TAG_NAME"
@@ -120,4 +122,4 @@ jobs:
           }
           Write-Host "MSIX file is ready: $($package.FullName)"
           Write-Host "Upload manually to Microsoft Store Partner Center or use Store Submission API."
-          Write-Host "Store ID: 9N0DOCV67Q5L"
+          Write-Host "Store ID: 9N0D0CV67Q5L"
