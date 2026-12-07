@@ -5,7 +5,7 @@ on:
     branches:
       - main
     paths:
-      - "docs/**"
+      - "index.html"
       - "assets/screenshot.png"
       - "assets/tray-icon.png"
       - ".github/workflows/pages.yml"
@@ -36,7 +36,7 @@ jobs:
       - name: Prepare site
         run: |
           mkdir -p _site/assets
-          cp docs/index.html _site/index.html
+          cp index.html _site/index.html
           cp assets/screenshot.png assets/tray-icon.png _site/assets/
 
       - name: Upload Pages artifact
