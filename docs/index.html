@@ -61,22 +61,14 @@
 
     .brand img { width: 42px; height: 42px; border-radius: 12px; }
 
-    .languages { display: flex; gap: 8px; }
-
-    .languages button {
+    .languages select {
       border: 1px solid var(--line);
-      border-radius: 999px;
-      background: transparent;
-      color: var(--muted);
+      border-radius: 10px;
+      background: var(--panel);
+      color: #f5f7ff;
       cursor: pointer;
-      padding: 8px 13px;
+      padding: 9px 12px;
       font: inherit;
-    }
-
-    .languages button[aria-pressed="true"] {
-      border-color: var(--accent);
-      color: #fff;
-      background: #26375d;
     }
 
     .hero {
@@ -100,6 +92,7 @@
       letter-spacing: -.055em;
       line-height: 1.02;
       margin: 16px 0;
+      white-space: pre-line;
     }
 
     h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); letter-spacing: -.035em; }
@@ -132,7 +125,7 @@
     }
 
     .button:hover { transform: translateY(-1px); }
-    .button:focus-visible, .languages button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+    .button:focus-visible, .languages select:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 
     .preview {
       background: linear-gradient(145deg, #242d4b, #171c30);
@@ -222,99 +215,267 @@
         <span>HS-Firestone Launcher</span>
       </a>
       <nav class="languages" aria-label="Language">
-        <button type="button" data-set-lang="en" aria-pressed="true">English</button>
-        <button type="button" data-set-lang="tr" aria-pressed="false">Türkçe</button>
+        <select id="language-select" aria-label="Language" data-i18n-aria-label="languageLabel">
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+          <option value="de">Deutsch</option>
+          <option value="fr">Français</option>
+          <option value="es">Español</option>
+          <option value="it">Italiano</option>
+          <option value="pt">Português</option>
+          <option value="ru">Русский</option>
+          <option value="pl">Polski</option>
+          <option value="ja">日本語</option>
+          <option value="ko">한국어</option>
+          <option value="zh">中文</option>
+        </select>
       </nav>
     </header>
 
     <main id="top">
-      <section class="hero" data-lang-panel="en">
+      <section class="hero">
         <div>
-          <div class="eyebrow">A smoother Hearthstone setup</div>
-          <h1>Play Hearthstone.<br>We’ll handle the rest.</h1>
-          <p class="lead">Automatically start Overwolf and Firestone when Hearthstone launches, then clean up their background processes when you’re done.</p>
+          <div class="eyebrow" data-i18n="eyebrow"></div>
+          <h1 data-i18n="headline"></h1>
+          <p class="lead" data-i18n="lead"></p>
           <div class="actions">
-            <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Get it from Microsoft Store</a>
-            <a class="button" href="ms-windows-store://pdp/?productid=9N0D0CV67Q5L">Open in Store app</a>
-            <a class="button" href="https://github.com/cenkakay08/hs-firestone-launcher">View source</a>
+            <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L" data-i18n="getStore"></a>
+            <a class="button" href="ms-windows-store://pdp/?productid=9N0D0CV67Q5L" data-i18n="openStore"></a>
+            <a class="button" href="https://github.com/cenkakay08/hs-firestone-launcher" data-i18n="source"></a>
           </div>
-          <div class="facts"><span>Free on Microsoft Store</span><span>Windows 10 / 11</span><span>12 languages</span></div>
+          <div class="facts"><span data-i18n="free"></span><span>Windows 10 / 11</span><span data-i18n="languageCount"></span></div>
         </div>
-        <div class="preview"><img src="assets/screenshot.png" alt="HS-Firestone Launcher settings in the Windows system tray"></div>
+        <div class="preview"><img src="assets/screenshot.png" alt="HS-Firestone Launcher"></div>
       </section>
 
-      <section class="hero" data-lang-panel="tr" hidden>
-        <div>
-          <div class="eyebrow">Hearthstone deneyiminiz daha kolay</div>
-          <h1>Hearthstone’a odaklan.<br>Gerisini biz halledelim.</h1>
-          <p class="lead">Hearthstone açıldığında Overwolf ve Firestone’u otomatik başlatır; oyun bittiğinde arka plan işlemlerini temizler.</p>
-          <div class="actions">
-            <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Microsoft Store’dan indir</a>
-            <a class="button" href="ms-windows-store://pdp/?productid=9N0D0CV67Q5L">Store uygulamasında aç</a>
-            <a class="button" href="https://github.com/cenkakay08/hs-firestone-launcher">Kaynak kodu</a>
-          </div>
-          <div class="facts"><span>Microsoft Store’da ücretsiz</span><span>Windows 10 / 11</span><span>12 dil</span></div>
-        </div>
-        <div class="preview"><img src="assets/screenshot.png" alt="HS-Firestone Launcher sistem tepsisi ayarları"></div>
-      </section>
-
-      <section class="section" data-lang-panel="en">
-        <h2>Lightweight, automatic, out of your way.</h2>
-        <p class="section-intro">A small system-tray companion that takes care of starting and stopping the tools you use with Hearthstone.</p>
+      <section class="section">
+        <h2 data-i18n="sectionTitle"></h2>
+        <p class="section-intro" data-i18n="sectionIntro"></p>
         <div class="grid">
-          <article class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Starts when you play</h3><p>Detects Hearthstone and launches Overwolf, so Firestone is ready when you need it.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🧹</div><h3>Cleans up after</h3><p>When Hearthstone closes, related Overwolf background processes are shut down.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🎛️</div><h3>Simple tray controls</h3><p>Manage auto-sync, Windows startup, appearance, and language from the tray flyout.</p></article>
+          <article class="card"><div class="icon" aria-hidden="true">⚡</div><h3 data-i18n="card1Title"></h3><p data-i18n="card1Text"></p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🧹</div><h3 data-i18n="card2Title"></h3><p data-i18n="card2Text"></p></article>
+          <article class="card"><div class="icon" aria-hidden="true">🎛️</div><h3 data-i18n="card3Title"></h3><p data-i18n="card3Text"></p></article>
         </div>
       </section>
 
-      <section class="section" data-lang-panel="tr" hidden>
-        <h2>Hafif, otomatik ve işinizi bölmez.</h2>
-        <p class="section-intro">Hearthstone ile kullandığınız araçları başlatıp durduran küçük bir sistem tepsisi yardımcısı.</p>
-        <div class="grid">
-          <article class="card"><div class="icon" aria-hidden="true">⚡</div><h3>Oyun başlayınca açılır</h3><p>Hearthstone’u algılar ve Overwolf’u başlatır; Firestone oynamaya hazır olur.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🧹</div><h3>İşiniz bitince temizler</h3><p>Hearthstone kapandığında ilgili Overwolf arka plan işlemlerini sonlandırır.</p></article>
-          <article class="card"><div class="icon" aria-hidden="true">🎛️</div><h3>Kolay tepsi kontrolleri</h3><p>Otomatik eşitleme, Windows başlangıcı, görünüm ve dil ayarlarını tepsi menüsünden yönetin.</p></article>
-        </div>
-      </section>
-
-      <section class="cta" data-lang-panel="en">
-        <div><h2>Ready for your next match?</h2><p>Install HS-Firestone Launcher from Microsoft Store.</p></div>
-        <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Open Microsoft Store</a>
-      </section>
-      <section class="cta" data-lang-panel="tr" hidden>
-        <div><h2>Sonraki maçına hazır mısın?</h2><p>HS-Firestone Launcher’ı Microsoft Store’dan yükle.</p></div>
-        <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Microsoft Store’u aç</a>
+      <section class="cta">
+        <div><h2 data-i18n="ctaTitle"></h2><p data-i18n="ctaText"></p></div>
+        <a class="button primary" href="https://apps.microsoft.com/detail/9N0D0CV67Q5L" data-i18n="ctaButton"></a>
       </section>
     </main>
 
     <footer>
-      <span data-lang-panel="en">Built for Hearthstone players. </span>
-      <span data-lang-panel="tr" hidden>Hearthstone oyuncuları için geliştirildi. </span>
+      <span data-i18n="footer"></span>
       <a href="https://github.com/cenkakay08/hs-firestone-launcher">GitHub</a>
       <span> · </span>
       <a href="https://apps.microsoft.com/detail/9N0D0CV67Q5L">Microsoft Store</a>
     </footer>
   </div>
   <script>
-    const languageButtons = document.querySelectorAll("[data-set-lang]");
-    const languagePanels = document.querySelectorAll("[data-lang-panel]");
+    const translations = {
+      en: {
+        languageLabel: "Language",
+        eyebrow: "A smoother Hearthstone setup",
+        headline: "Play Hearthstone.\nWe’ll handle the rest.",
+        lead: "Automatically start Overwolf and Firestone when Hearthstone launches, then clean up their background processes when you’re done.",
+        getStore: "Get it from Microsoft Store", openStore: "Open in Store app", source: "View source",
+        free: "Free on Microsoft Store", languageCount: "12 languages",
+        sectionTitle: "Lightweight, automatic, out of your way.",
+        sectionIntro: "A small system-tray companion that takes care of starting and stopping the tools you use with Hearthstone.",
+        card1Title: "Starts when you play",
+        card1Text: "Detects Hearthstone and launches Overwolf, so Firestone is ready when you need it.",
+        card2Title: "Cleans up after",
+        card2Text: "When Hearthstone closes, related Overwolf background processes are shut down.",
+        card3Title: "Simple tray controls",
+        card3Text: "Manage auto-sync, Windows startup, appearance, and language from the tray flyout.",
+        ctaTitle: "Ready for your next match?", ctaText: "Install HS-Firestone Launcher from Microsoft Store.",
+        ctaButton: "Open Microsoft Store", footer: "Built for Hearthstone players. "
+      },
+      tr: {
+        languageLabel: "Dil",
+        eyebrow: "Hearthstone deneyiminiz daha kolay",
+        headline: "Hearthstone’a odaklan.\nGerisini biz halledelim.",
+        lead: "Hearthstone açıldığında Overwolf ve Firestone’u otomatik başlatır; oyun bittiğinde arka plan işlemlerini temizler.",
+        getStore: "Microsoft Store’dan indir", openStore: "Store uygulamasında aç", source: "Kaynak kodu",
+        free: "Microsoft Store’da ücretsiz", languageCount: "12 dil",
+        sectionTitle: "Hafif, otomatik ve işinizi bölmez.",
+        sectionIntro: "Hearthstone ile kullandığınız araçları başlatıp durduran küçük bir sistem tepsisi yardımcısı.",
+        card1Title: "Oyun başlayınca açılır", card1Text: "Hearthstone’u algılar ve Overwolf’u başlatır; Firestone oynamaya hazır olur.",
+        card2Title: "İşiniz bitince temizler", card2Text: "Hearthstone kapandığında ilgili Overwolf arka plan işlemlerini sonlandırır.",
+        card3Title: "Kolay tepsi kontrolleri", card3Text: "Otomatik eşitleme, Windows başlangıcı, görünüm ve dil ayarlarını tepsi menüsünden yönetin.",
+        ctaTitle: "Sonraki maçına hazır mısın?", ctaText: "HS-Firestone Launcher’ı Microsoft Store’dan yükle.",
+        ctaButton: "Microsoft Store’u aç", footer: "Hearthstone oyuncuları için geliştirildi. "
+      },
+      de: {
+        languageLabel: "Sprache",
+        eyebrow: "Ein besseres Hearthstone-Erlebnis",
+        headline: "Spiele Hearthstone.\nWir kümmern uns um den Rest.",
+        lead: "Overwolf und Firestone starten automatisch mit Hearthstone. Wenn du fertig bist, werden ihre Hintergrundprozesse beendet.",
+        getStore: "Im Microsoft Store laden", openStore: "Im Store öffnen", source: "Quellcode ansehen",
+        free: "Kostenlos im Microsoft Store", languageCount: "12 Sprachen",
+        sectionTitle: "Leicht, automatisch und unaufdringlich.",
+        sectionIntro: "Ein kleiner Begleiter im Infobereich, der die mit Hearthstone verwendeten Tools startet und beendet.",
+        card1Title: "Startet beim Spielen", card1Text: "Erkennt Hearthstone und startet Overwolf, damit Firestone bereit ist.",
+        card2Title: "Räumt danach auf", card2Text: "Beim Schließen von Hearthstone werden zugehörige Overwolf-Hintergrundprozesse beendet.",
+        card3Title: "Einfache Tray-Steuerung", card3Text: "Verwalte Synchronisierung, Windows-Start, Darstellung und Sprache über das Tray-Menü.",
+        ctaTitle: "Bereit für dein nächstes Spiel?", ctaText: "Installiere HS-Firestone Launcher aus dem Microsoft Store.",
+        ctaButton: "Microsoft Store öffnen", footer: "Für Hearthstone-Spieler entwickelt. "
+      },
+      fr: {
+        languageLabel: "Langue",
+        eyebrow: "Une expérience Hearthstone plus simple",
+        headline: "Jouez à Hearthstone.\nOn s’occupe du reste.",
+        lead: "Overwolf et Firestone démarrent automatiquement avec Hearthstone, puis leurs processus en arrière-plan sont arrêtés quand vous avez terminé.",
+        getStore: "Télécharger sur Microsoft Store", openStore: "Ouvrir dans le Store", source: "Voir le code source",
+        free: "Gratuit sur Microsoft Store", languageCount: "12 langues",
+        sectionTitle: "Léger, automatique et discret.",
+        sectionIntro: "Un petit compagnon dans la zone de notification qui démarre et arrête les outils utilisés avec Hearthstone.",
+        card1Title: "Démarre quand vous jouez", card1Text: "Détecte Hearthstone et lance Overwolf pour que Firestone soit prêt.",
+        card2Title: "Nettoie après la partie", card2Text: "À la fermeture de Hearthstone, les processus Overwolf associés sont arrêtés.",
+        card3Title: "Commandes simples", card3Text: "Gérez la synchronisation, le démarrage de Windows, l’apparence et la langue depuis le menu.",
+        ctaTitle: "Prêt pour votre prochaine partie ?", ctaText: "Installez HS-Firestone Launcher depuis Microsoft Store.",
+        ctaButton: "Ouvrir Microsoft Store", footer: "Conçu pour les joueurs de Hearthstone. "
+      },
+      es: {
+        languageLabel: "Idioma",
+        eyebrow: "Una experiencia más sencilla con Hearthstone",
+        headline: "Juega a Hearthstone.\nNosotros nos encargamos.",
+        lead: "Inicia Overwolf y Firestone automáticamente al abrir Hearthstone y cierra sus procesos en segundo plano cuando termines.",
+        getStore: "Descargar en Microsoft Store", openStore: "Abrir en la aplicación Store", source: "Ver código fuente",
+        free: "Gratis en Microsoft Store", languageCount: "12 idiomas",
+        sectionTitle: "Ligero, automático y sin molestar.",
+        sectionIntro: "Un pequeño complemento en la bandeja del sistema que inicia y cierra las herramientas que usas con Hearthstone.",
+        card1Title: "Se inicia al jugar", card1Text: "Detecta Hearthstone e inicia Overwolf para que Firestone esté listo.",
+        card2Title: "Limpia al terminar", card2Text: "Al cerrar Hearthstone, se cierran los procesos relacionados de Overwolf.",
+        card3Title: "Controles sencillos", card3Text: "Gestiona la sincronización, el inicio de Windows, la apariencia y el idioma desde la bandeja.",
+        ctaTitle: "¿Listo para tu próxima partida?", ctaText: "Instala HS-Firestone Launcher desde Microsoft Store.",
+        ctaButton: "Abrir Microsoft Store", footer: "Creado para jugadores de Hearthstone. "
+      },
+      it: {
+        languageLabel: "Lingua",
+        eyebrow: "Un’esperienza Hearthstone più semplice",
+        headline: "Gioca a Hearthstone.\nAl resto pensiamo noi.",
+        lead: "Avvia automaticamente Overwolf e Firestone con Hearthstone e chiude i processi in background quando hai finito.",
+        getStore: "Scarica da Microsoft Store", openStore: "Apri nell’app Store", source: "Visualizza il codice sorgente",
+        free: "Gratis su Microsoft Store", languageCount: "12 lingue",
+        sectionTitle: "Leggero, automatico e discreto.",
+        sectionIntro: "Un piccolo assistente nell’area di notifica che avvia e chiude gli strumenti usati con Hearthstone.",
+        card1Title: "Si avvia quando giochi", card1Text: "Rileva Hearthstone e avvia Overwolf, così Firestone è pronto.",
+        card2Title: "Pulisce alla chiusura", card2Text: "Quando Hearthstone si chiude, termina i processi Overwolf correlati.",
+        card3Title: "Controlli semplici", card3Text: "Gestisci sincronizzazione, avvio di Windows, aspetto e lingua dal menu dell’area di notifica.",
+        ctaTitle: "Pronto per la prossima partita?", ctaText: "Installa HS-Firestone Launcher da Microsoft Store.",
+        ctaButton: "Apri Microsoft Store", footer: "Creato per i giocatori di Hearthstone. "
+      },
+      pt: {
+        languageLabel: "Idioma",
+        eyebrow: "Uma experiência mais simples com Hearthstone",
+        headline: "Jogue Hearthstone.\nNós cuidamos do resto.",
+        lead: "Inicia o Overwolf e o Firestone automaticamente com o Hearthstone e encerra os processos em segundo plano quando você terminar.",
+        getStore: "Baixar na Microsoft Store", openStore: "Abrir no aplicativo Store", source: "Ver código-fonte",
+        free: "Grátis na Microsoft Store", languageCount: "12 idiomas",
+        sectionTitle: "Leve, automático e sem atrapalhar.",
+        sectionIntro: "Um pequeno assistente na bandeja do sistema que inicia e encerra as ferramentas usadas com Hearthstone.",
+        card1Title: "Inicia quando você joga", card1Text: "Detecta o Hearthstone e inicia o Overwolf para deixar o Firestone pronto.",
+        card2Title: "Encerra ao terminar", card2Text: "Quando o Hearthstone fecha, os processos relacionados do Overwolf são encerrados.",
+        card3Title: "Controles simples", card3Text: "Gerencie sincronização, inicialização do Windows, aparência e idioma pelo menu da bandeja.",
+        ctaTitle: "Pronto para a próxima partida?", ctaText: "Instale o HS-Firestone Launcher pela Microsoft Store.",
+        ctaButton: "Abrir Microsoft Store", footer: "Feito para quem joga Hearthstone. "
+      },
+      ru: {
+        languageLabel: "Язык",
+        eyebrow: "Больше удобства в Hearthstone",
+        headline: "Играйте в Hearthstone.\nОб остальном позаботимся мы.",
+        lead: "Автоматически запускает Overwolf и Firestone вместе с Hearthstone и закрывает их фоновые процессы после игры.",
+        getStore: "Скачать в Microsoft Store", openStore: "Открыть в приложении Store", source: "Исходный код",
+        free: "Бесплатно в Microsoft Store", languageCount: "12 языков",
+        sectionTitle: "Лёгкое, автоматическое и незаметное приложение.",
+        sectionIntro: "Небольшой помощник в системном трее, который запускает и закрывает инструменты для Hearthstone.",
+        card1Title: "Запускается вместе с игрой", card1Text: "Обнаруживает Hearthstone и запускает Overwolf, чтобы Firestone был готов.",
+        card2Title: "Завершает работу после игры", card2Text: "При закрытии Hearthstone связанные фоновые процессы Overwolf завершаются.",
+        card3Title: "Простое управление", card3Text: "Настраивайте синхронизацию, автозапуск Windows, оформление и язык в меню трея.",
+        ctaTitle: "Готовы к следующему матчу?", ctaText: "Установите HS-Firestone Launcher из Microsoft Store.",
+        ctaButton: "Открыть Microsoft Store", footer: "Создано для игроков Hearthstone. "
+      },
+      pl: {
+        languageLabel: "Język",
+        eyebrow: "Wygodniejsza gra w Hearthstone",
+        headline: "Graj w Hearthstone.\nResztą zajmiemy się my.",
+        lead: "Automatycznie uruchamia Overwolf i Firestone wraz z Hearthstone, a po grze zamyka ich procesy w tle.",
+        getStore: "Pobierz ze sklepu Microsoft", openStore: "Otwórz w aplikacji Store", source: "Zobacz kod źródłowy",
+        free: "Bezpłatnie w Microsoft Store", languageCount: "12 języków",
+        sectionTitle: "Lekko, automatycznie i bez przeszkadzania.",
+        sectionIntro: "Mały pomocnik w zasobniku systemowym, który uruchamia i zamyka narzędzia używane z Hearthstone.",
+        card1Title: "Uruchamia się z grą", card1Text: "Wykrywa Hearthstone i uruchamia Overwolf, aby Firestone był gotowy.",
+        card2Title: "Sprząta po grze", card2Text: "Po zamknięciu Hearthstone kończy powiązane procesy Overwolf działające w tle.",
+        card3Title: "Proste sterowanie", card3Text: "Zarządzaj synchronizacją, autostartem Windows, wyglądem i językiem z menu zasobnika.",
+        ctaTitle: "Gotowy na kolejny mecz?", ctaText: "Zainstaluj HS-Firestone Launcher ze sklepu Microsoft Store.",
+        ctaButton: "Otwórz Microsoft Store", footer: "Stworzone dla graczy Hearthstone. "
+      },
+      ja: {
+        languageLabel: "言語",
+        eyebrow: "Hearthstoneをもっと快適に",
+        headline: "Hearthstoneをプレイ。\nあとはおまかせ。",
+        lead: "Hearthstoneの起動時にOverwolfとFirestoneを自動起動し、ゲーム終了後にバックグラウンドプロセスを終了します。",
+        getStore: "Microsoft Storeから入手", openStore: "Storeアプリで開く", source: "ソースコードを見る",
+        free: "Microsoft Storeで無料", languageCount: "12言語",
+        sectionTitle: "軽量、自動、邪魔にならない。",
+        sectionIntro: "Hearthstoneで使うツールの起動と終了を管理する、システムトレイ常駐の小さなアプリです。",
+        card1Title: "プレイ時に起動", card1Text: "Hearthstoneを検出してOverwolfを起動し、Firestoneをすぐ使える状態にします。",
+        card2Title: "終了後にクリーンアップ", card2Text: "Hearthstoneを閉じると、関連するOverwolfのバックグラウンドプロセスを終了します。",
+        card3Title: "簡単なトレイ操作", card3Text: "自動同期、Windows起動時の実行、外観、言語をトレイメニューから管理できます。",
+        ctaTitle: "次の対戦の準備はできましたか？", ctaText: "Microsoft StoreからHS-Firestone Launcherをインストールしましょう。",
+        ctaButton: "Microsoft Storeを開く", footer: "Hearthstoneプレイヤーのために開発されました。 "
+      },
+      ko: {
+        languageLabel: "언어",
+        eyebrow: "더 편리한 하스스톤 환경",
+        headline: "하스스톤을 플레이하세요.\n나머지는 맡겨 주세요.",
+        lead: "하스스톤이 시작되면 Overwolf와 Firestone을 자동으로 실행하고, 게임이 끝나면 백그라운드 프로세스를 정리합니다.",
+        getStore: "Microsoft Store에서 다운로드", openStore: "Store 앱에서 열기", source: "소스 보기",
+        free: "Microsoft Store에서 무료", languageCount: "12개 언어",
+        sectionTitle: "가볍고 자동으로, 방해 없이.",
+        sectionIntro: "하스스톤에서 사용하는 도구를 시작하고 종료하는 작은 시스템 트레이 도우미입니다.",
+        card1Title: "게임을 시작하면 실행", card1Text: "하스스톤을 감지해 Overwolf를 실행하고 Firestone을 바로 사용할 수 있게 합니다.",
+        card2Title: "게임이 끝나면 정리", card2Text: "하스스톤을 종료하면 관련 Overwolf 백그라운드 프로세스를 종료합니다.",
+        card3Title: "간편한 트레이 제어", card3Text: "트레이 메뉴에서 자동 동기화, Windows 시작, 모양, 언어를 관리하세요.",
+        ctaTitle: "다음 대전을 시작할 준비가 되었나요?", ctaText: "Microsoft Store에서 HS-Firestone Launcher를 설치하세요.",
+        ctaButton: "Microsoft Store 열기", footer: "하스스톤 플레이어를 위해 만들었습니다. "
+      },
+      zh: {
+        languageLabel: "语言",
+        eyebrow: "更轻松的炉石传说体验",
+        headline: "畅玩炉石传说。\n其余交给我们。",
+        lead: "炉石传说启动时自动启动 Overwolf 和 Firestone，并在游戏结束后清理其后台进程。",
+        getStore: "从 Microsoft Store 获取", openStore: "在 Store 应用中打开", source: "查看源代码",
+        free: "Microsoft Store 免费提供", languageCount: "12 种语言",
+        sectionTitle: "轻量、自动、不打扰。",
+        sectionIntro: "一个常驻系统托盘的小助手，负责启动和关闭炉石传说所用的工具。",
+        card1Title: "游戏开始时启动", card1Text: "检测到炉石传说后启动 Overwolf，让 Firestone 随时就绪。",
+        card2Title: "游戏结束后清理", card2Text: "炉石传说关闭时，自动结束相关的 Overwolf 后台进程。",
+        card3Title: "简单的托盘控制", card3Text: "在托盘菜单中管理自动同步、Windows 启动、外观和语言。",
+        ctaTitle: "准备好开始下一场对战了吗？", ctaText: "从 Microsoft Store 安装 HS-Firestone Launcher。",
+        ctaButton: "打开 Microsoft Store", footer: "专为炉石传说玩家打造。 "
+      }
+    };
+
+    const languageSelect = document.querySelector("#language-select");
 
     function setLanguage(language) {
-      document.documentElement.lang = language;
-      languagePanels.forEach((panel) => {
-        panel.hidden = panel.dataset.langPanel !== language;
+      const translation = translations[language] || translations.en;
+      document.documentElement.lang = translations[language] ? language : "en";
+      languageSelect.value = document.documentElement.lang;
+      document.querySelectorAll("[data-i18n]").forEach((element) => {
+        element.textContent = translation[element.dataset.i18n];
       });
-      languageButtons.forEach((button) => {
-        button.setAttribute("aria-pressed", String(button.dataset.setLang === language));
+      document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+        element.setAttribute("aria-label", translation[element.dataset.i18nAriaLabel]);
       });
     }
 
-    languageButtons.forEach((button) => {
-      button.addEventListener("click", () => setLanguage(button.dataset.setLang));
-    });
+    languageSelect.addEventListener("change", () => setLanguage(languageSelect.value));
 
-    setLanguage(new URLSearchParams(window.location.search).get("lang") === "tr" ? "tr" : "en");
+    const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+    setLanguage(requestedLanguage && translations[requestedLanguage] ? requestedLanguage : "en");
   </script>
 </body>
 </html>
