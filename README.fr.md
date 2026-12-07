@@ -2,6 +2,7 @@
 <h1 align="center" id="hs-firestone-launcher">HS-Firestone Launcher</h1>
 
 > **Langues :** [English](README.md) · [Türkçe](README.tr.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Español](README.es.md) · [Italiano](README.it.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Polski](README.pl.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh.md)
+> [🌐 Site du projet](https://cenkakay08.github.io/hs-firestone-launcher/)
 
 > **Gestionnaire automatique d'Overwolf et Firestone pour Hearthstone sous Windows** — aucune configuration, fonctionne depuis la zone de notification.
 
@@ -28,7 +29,7 @@
 
 ## 📥 Téléchargement
 
-Utilisez de préférence le [Microsoft Store](https://apps.microsoft.com/store/detail/HS-Firestone-Launcher/9N0DOCV67Q5L), puis cliquez sur **Obtenir**.
+Utilisez de préférence le [Microsoft Store](https://apps.microsoft.com/detail/9N0D0CV67Q5L), puis cliquez sur **Obtenir**.
 
 > **Prérequis :** Windows 10 / 11 · [Hearthstone](https://hearthstone.blizzard.com/) · [Overwolf](https://www.overwolf.com/) + [Firestone](https://www.firestoneapp.gg/)
 
